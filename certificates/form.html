@@ -41,7 +41,7 @@ footer { font-size:11.5px; color:var(--muted); padding:0 16px 24px; text-align:c
     <label for="ctype">Certificate</label>
     <select id="ctype">
       <option value="">Select a certificate&hellip;</option>
-      <option>Fire Risk Assessment</option><option>Gas Safety</option><option>Electrical (EICR)</option><option>Fire Alarm</option><option>Emergency Lighting</option><option>Fire Extinguishers</option><option>PAT</option><option>Legionella / Water</option><option>Health &amp; Safety</option><option>EPC</option>
+      <option>Fire Risk Assessment</option><option>Gas Safety</option><option>Electrical (EICR)</option><option>Fire Alarm</option><option>Emergency Lighting</option><option>Fire Extinguishers</option><option>PAT</option><option>Legionella / Water</option><option>Health &amp; Safety</option><option>EPC</option><option>Child-Exit Door Alarm</option><option>CCTV Servicing</option>
     </select>
     <div class="info" id="curcert"></div>
     <label for="cdate">Date of inspection</label>
@@ -68,7 +68,7 @@ footer { font-size:11.5px; color:var(--muted); padding:0 16px 24px; text-align:c
 <script>
 var DATA_URL = 'https://ruthbloch.app.n8n.cloud/webhook/cert-data';
 var UPLOAD_URL = 'https://ruthbloch.app.n8n.cloud/webhook/cert-upload';
-var PERIOD = { 'Fire Risk Assessment':12, 'Gas Safety':12, 'Electrical (EICR)':60, 'Fire Alarm':6, 'Emergency Lighting':6, 'Fire Extinguishers':12, 'PAT':12, 'Legionella / Water':12, 'Health & Safety':12, 'EPC':120 };
+var PERIOD = { 'Fire Risk Assessment':12, 'Gas Safety':12, 'Electrical (EICR)':60, 'Fire Alarm':6, 'Emergency Lighting':6, 'Fire Extinguishers':12, 'PAT':12, 'Legionella / Water':12, 'Health & Safety':12, 'EPC':120, 'Child-Exit Door Alarm':12, 'CCTV Servicing':12 };
 var D = null;
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
