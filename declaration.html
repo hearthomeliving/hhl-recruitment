@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Employee Disclosure &amp; Declaration - Heart &amp; Home Living</title>
 <style>
-:root{--p:#6b4fbb;--pl:#f3effc;--bd:#ddd6f0;--tx:#2b2440;--mut:#6a6383;--bad:#a33}
+:root{--p:#2a5b60;--pl:#eef5f2;--bd:#cfe0da;--tx:#1d3336;--mut:#566b6d;--bad:#a33}
 *{box-sizing:border-box}
 body{font-family:Segoe UI,Arial,sans-serif;background:var(--pl);color:var(--tx);margin:0;padding:16px}
-.wrap{max-width:820px;margin:14px auto;background:#fff;border-radius:14px;padding:26px;box-shadow:0 4px 18px rgba(80,60,140,.12)}
+.wrap{max-width:820px;margin:14px auto;background:#fff;border-radius:14px;padding:26px;box-shadow:0 4px 18px rgba(42,91,96,.12)}
 h1{color:var(--p);margin:0 0 2px;font-size:22px}
 .sub{color:var(--mut);font-size:13.5px;margin:0 0 8px}
 .intro{background:var(--pl);border:1px solid var(--bd);border-radius:10px;padding:14px;font-size:13px;color:var(--tx);margin:10px 0 18px}
@@ -34,7 +34,7 @@ textarea{resize:vertical;min-height:44px}
 .decl{background:var(--pl);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-top:8px;font-size:14px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0}
 .chk input{width:auto;margin-top:3px}
-.bar{position:sticky;bottom:0;margin-top:22px;background:#fff;border:2px solid var(--bd);border-radius:12px;padding:14px 16px;display:flex;justify-content:flex-end;box-shadow:0 -4px 14px rgba(80,60,140,.08)}
+.bar{position:sticky;bottom:0;margin-top:22px;background:#fff;border:2px solid var(--bd);border-radius:12px;padding:14px 16px;display:flex;justify-content:flex-end;box-shadow:0 -4px 14px rgba(42,91,96,.08)}
 button.submit{background:var(--p);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer}
 button.submit:disabled{opacity:.5;cursor:default}
 .msg{padding:26px;text-align:center;font-size:15px;color:var(--mut)}
@@ -150,21 +150,21 @@ function val(id){var e=document.getElementById(id);return e?(e.value||"").trim()
 function makePdf(d){
   var jsPDF=window.jspdf.jsPDF;var doc=new jsPDF({unit:"pt",format:"a4"});var M=42,W=515,y=54;
   function nl(n){y+=(n||14);if(y>790){doc.addPage();y=54;}}
-  function wrap(t,size,style,col){doc.setFont("helvetica",style||"normal");doc.setFontSize(size||10);doc.setTextColor(col?col[0]:43,col?col[1]:36,col?col[2]:64);doc.splitTextToSize(t,W).forEach(function(l){doc.text(l,M,y);nl(size?size+3:13);});}
-  doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(107,79,187);doc.text("Employee Disclosure & Declaration",M,y);nl(20);
-  wrap("Heart & Home Living — safer recruitment",9,"normal",[106,99,131]);nl(2);
+  function wrap(t,size,style,col){doc.setFont("helvetica",style||"normal");doc.setFontSize(size||10);doc.setTextColor(col?col[0]:29,col?col[1]:51,col?col[2]:54);doc.splitTextToSize(t,W).forEach(function(l){doc.text(l,M,y);nl(size?size+3:13);});}
+  doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(42,91,96);doc.text("Employee Disclosure & Declaration",M,y);nl(20);
+  wrap("Heart & Home Living — safer recruitment",9,"normal",[86,107,109]);nl(2);
   wrap("Candidate: "+d.cand,11,"bold");wrap("Date: "+d.date,10,"normal");nl(6);
-  wrap("Disclosure — safeguarding & criminal history",12,"bold",[107,79,187]);
+  wrap("Disclosure — safeguarding & criminal history",12,"bold",[42,91,96]);
   d.disclosure.forEach(function(a){wrap(a.n+". "+a.q,9.5,"bold");wrap("Answer: "+(a.answer||"-")+(a.answer==="Yes"&&a.details?"  |  Details: "+a.details:""),9.5,"normal");nl(2);});
-  nl(4);wrap("Health",12,"bold",[107,79,187]);
+  nl(4);wrap("Health",12,"bold",[42,91,96]);
   d.health.forEach(function(a){wrap(a.n+". "+a.q,9.5,"bold");wrap("Answer: "+(a.answer||"-")+(a.answer==="Yes"&&a.details?"  |  Details: "+a.details:""),9.5,"normal");nl(2);});
-  nl(4);wrap("Relationship to any employee or Director",12,"bold",[107,79,187]);
+  nl(4);wrap("Relationship to any employee or Director",12,"bold",[42,91,96]);
   wrap("Answer: "+(d.relationship.answer||"-")+(d.relationship.details?"  |  "+d.relationship.details:""),9.5,"normal");
-  nl(4);wrap("Equality & Diversity",12,"bold",[107,79,187]);
+  nl(4);wrap("Equality & Diversity",12,"bold",[42,91,96]);
   wrap("Gender: "+(d.ed.gender||"-")+"   Orientation: "+(d.ed.orientation||"-"),9.5,"normal");
   wrap("Ethnicity: "+(d.ed.ethnicity||"-")+"   Religion: "+(d.ed.religion||"-"),9.5,"normal");
   wrap("Disability: "+(d.ed.disability||"-")+(d.ed.disabilityDetails?" ("+d.ed.disabilityDetails+")":"")+(d.ed.disReg?"  Reg: "+d.ed.disReg:"")+(d.ed.disDate?"  Date: "+d.ed.disDate:""),9.5,"normal");
-  nl(8);wrap("Declaration",12,"bold",[107,79,187]);
+  nl(8);wrap("Declaration",12,"bold",[42,91,96]);
   wrap("I confirm and certify that I have read and understood the above provisions. The information I have given in this declaration is accurate and complete to the best of my knowledge.",9.5,"normal");
   wrap("Confirmed: "+(d.confirmed?"Yes":"No"),9.5,"normal");
   wrap("Print: "+(d.printName||"-")+"     Signed: "+(d.signName||"-")+"     Date: "+d.date,10,"bold");
