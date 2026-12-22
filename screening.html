@@ -180,7 +180,7 @@ function makePdf(data){
 function submit(){
   var data=collect();
   var err=document.getElementById("formerr");err.innerHTML="";
-  if(!data.completedBy){err.innerHTML="<div class='err'>Please enter your name in \"Completed by\" before submitting.</div>";window.scrollTo(0,0);return;}
+  if(!data.completedBy){err.innerHTML="<div class='err'>Please enter your name in \"Completed by\" before submitting.</div>";err.scrollIntoView({block:"center"});return;}
   var btn=document.getElementById("submitbtn");btn.disabled=true;btn.textContent="Submitting…";
   var pdf;try{pdf=makePdf(data);}catch(e){err.innerHTML="<div class='err'>Could not build the PDF: "+esc(e.message)+"</div>";btn.disabled=false;btn.textContent="Submit questionnaire";return;}
   var fd=new FormData();
